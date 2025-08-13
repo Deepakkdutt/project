@@ -1,0 +1,110 @@
+
+> clockapp@1.0.0 dev
+> next dev -p 12000 -H 0.0.0.0
+
+   ▲ Next.js 15.4.6
+   - Local:        http://localhost:12000
+   - Network:      http://0.0.0.0:12000
+   - Environments: .env.local, .env
+   - Experiments (use with caution):
+     · serverComponentsExternalPackages
+
+ ✓ Starting...
+ ⚠ Invalid next.config.mjs options detected: 
+ ⚠     Unrecognized key(s) in object: 'serverComponentsExternalPackages' at "experimental"
+ ⚠     Unrecognized key(s) in object: 'swcMinify'
+ ⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+ ⚠ `experimental.serverComponentsExternalPackages` has been moved to `serverExternalPackages`. Please update your next.config.mjs file accordingly.
+ ✓ Ready in 1263ms
+ ⚠ Cross origin request detected from work-1-sxokbmzlvvtcvatd.prod-runtime.all-hands.dev to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 4s (4807 modules)
+ GET /_next/static/webpack/b578adcf2c79476b.webpack.hot-update.json 404 in 5855ms
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ○ Compiling / ...
+ ⨯ ./src/pages/api/graphql.js:2:1
+Module not found: Package path ./integrations/next is not exported from package /workspace/project/my-app/node_modules/@apollo/server (see exports field in /workspace/project/my-app/node_modules/@apollo/server/package.json)
+  1 | import { ApolloServer } from '@apollo/server';
+> 2 | import { startServerAndCreateNextHandler } from '@apollo/server/integrations/next';
+    | ^
+  3 | import { gql } from 'graphql-tag';
+  4 | import { prisma } from '../../lib/prisma';
+  5 | import { getSession } from '@auth0/nextjs-auth0';
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/pages/api/graphql.js:2:1
+Module not found: Package path ./integrations/next is not exported from package /workspace/project/my-app/node_modules/@apollo/server (see exports field in /workspace/project/my-app/node_modules/@apollo/server/package.json)
+  1 | import { ApolloServer } from '@apollo/server';
+> 2 | import { startServerAndCreateNextHandler } from '@apollo/server/integrations/next';
+    | ^
+  3 | import { gql } from 'graphql-tag';
+  4 | import { prisma } from '../../lib/prisma';
+  5 | import { getSession } from '@auth0/nextjs-auth0';
+
+https://nextjs.org/docs/messages/module-not-found
+ GET / 500 in 3505ms
+ POST /api/graphql 500 in 3003ms
+ ⨯ ./src/pages/api/graphql.js
+Module parse failed: Identifier 'getDistance' has already been declared (5:9)
+| import { prisma } from '../../lib/prisma';
+| import { getDistance } from 'geolib';
+> import { getDistance } from 'geolib';
+| const typeDefs = gql`
+|   type User {
+
+Import trace for requested module:
+./src/pages/api/graphql.js
+ GET /_next/static/webpack/f0b5bfd505da1069.webpack.hot-update.json 500 in 918ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET / 500 in 11ms
+ ✓ Compiled /api/graphql in 651ms (6872 modules)
+ GET /_next/static/webpack/f0b5bfd505da1069.webpack.hot-update.json 500 in 648ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET / 200 in 674ms
+ GET /auth/profile 404 in 220ms
+ GET /auth/profile 404 in 211ms
+ ✓ Compiled in 290ms (4219 modules)
+ GET /auth/profile 404 in 528ms
+ GET /api/graphql 200 in 138ms
+ POST /api/graphql 200 in 10ms
+ GET /auth/profile 404 in 217ms
+ ✓ Compiled in 266ms (4219 modules)
+ ✓ Compiled in 1101ms (4190 modules)
+ ✓ Compiled /api/graphql in 231ms (4219 modules)
+ POST /api/graphql 200 in 275ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 3.3s (7301 modules)
+ GET /dashboard 200 in 4242ms
+ GET /auth/profile 404 in 219ms
+ GET /auth/login?returnTo=%2Fdashboard 404 in 215ms
+ GET /auth/profile 404 in 211ms
+ GET /auth/profile 404 in 209ms
+ GET /auth/profile 404 in 216ms
+ GET /auth/profile 404 in 214ms
+ GET /api/graphql 200 in 23ms
+ GET / 200 in 222ms
+ GET /auth/profile 404 in 213ms
+ GET /auth/profile 404 in 213ms
+ GET / 200 in 214ms
+ GET /auth/profile 404 in 213ms
+ GET / 200 in 214ms
+ GET / 200 in 213ms
+ GET /auth/profile 404 in 213ms
+ GET /icons/safari-pinned-tab.svg 404 in 210ms
+ GET / 200 in 212ms
+ GET /icons/favicon-32x32.png 404 in 226ms
+ GET /icons/favicon-16x16.png 404 in 224ms
+ GET /auth/profile 404 in 212ms
+ ✓ Compiled /api/auth/[...auth0] in 459ms (4213 modules)
+ GET /api/auth/login 307 in 485ms
+ GET / 200 in 601ms
+ GET /auth/profile 404 in 219ms
+ GET /auth/profile 404 in 215ms
+ ✓ Compiled in 1166ms (6836 modules)
+ GET / 200 in 633ms
+ GET / 200 in 213ms
+ GET / 200 in 213ms
+ GET / 200 in 212ms
+ GET /auth/profile 404 in 221ms
+ GET / 200 in 214ms

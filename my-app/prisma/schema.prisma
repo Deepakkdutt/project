@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  WORKER
+}
+
+enum ClockType {
+  IN
+  OUT
+}
+
+model User {
+  id          String   @id @default(cuid())
+  name        String?
+  email       String   @unique
+  role        Role     @default(WORKER)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  clockEvents ClockEvent[]
+  perimeters  Perimeter[]
+  analytics   Analytics[]
+  
+  @@map("users")
+}
+
+model Perimeter {
+  id        String   @id @default(cuid())
+  lat       Float
+  lng       Float
+  radius    Float    // in meters
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  creator   User @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  
+  @@map("perimeters")
+}
+
+model ClockEvent {
+  id        String    @id @default(cuid())
+  userId    String
+  clockType ClockType
+  lat       Float?
+  lng       Float?
+  note      String?
+  timestamp DateTime  @default(now())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+  // Relations
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("clock_events")
+}
+
+model Analytics {
+  id           String   @id @default(cuid())
+  userId       String
+  date         DateTime
+  totalHours   Float    @default(0)
+  clockIns     Int      @default(0)
+  clockOuts    Int      @default(0)
+  weeklyHours  Float    @default(0)
+  monthlyHours Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
+  @@map("analytics")
+}
